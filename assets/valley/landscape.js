@@ -83,7 +83,7 @@ function landscape(canvas,photo,create){
     const rect=canvas.getBoundingClientRect();
     const scale=max(rect.width/w,rect.height/h);
     const x=w/2+(e.clientX-rect.left-rect.width/2)/scale;
-    const y=(e.clientY-rect.top)/scale+(h-rect.height/scale)*(innerWidth<=900 ? .89 : .5);
+    const y=h/2+(e.clientY-rect.top-rect.height/2)/scale;
     lake.ripple(x,y);
   });
   return function frame(t,phase,ratio=1,light=valleyLight(phase),bank=0,depth=0){
@@ -112,7 +112,7 @@ function landscape(canvas,photo,create){
       if(z>.89){glow(x,y,10,'#ccddff9a');line(x,y-5,x,y+5,'#feffe7',1)}
     }
     // Sunlight passes behind the ridge before the moon rises.
-    const span=min(1,ratio)*(1-.25*Number(document.body.style.getPropertyValue('--read')));
+    const span=min(1,ratio);
     const arc=smooth((span-.62)/.32);
     const sx=836+span*(443-139*sin(phase*PI*2)),sy=443-(86+128*arc)*sun;
     c.globalAlpha=smooth((sun+.11)/.33);

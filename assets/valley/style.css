@@ -93,7 +93,7 @@ a:hover, button:hover, .tabs [aria-current] { color: var(--gold) }
 .control input::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: none }
 
 /* One landscape, with the reading column coming into view beside it. */
-body { --read: 0; --bank: 0; overflow-x: clip }
+body { --read: 0; overflow-x: clip }
 .vista::after { pointer-events: none }
 .vista canvas:not(.ready) { background: url(sky.webp) center / cover }
 .bar {
@@ -212,63 +212,45 @@ body { --read: 0; --bank: 0; overflow-x: clip }
 .memory figcaption { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; font: italic 1.25rem/1.3 var(--serif) }
 .foot { padding: 32px 0 54px; border-top: var(--rule); flex-wrap: wrap; gap: 14px }
 .foot nav { display: flex; flex-wrap: wrap; gap: 12px 20px }
+/* The entire scene stays in place as the page scrolls over it. */
+.continuous .vista {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  background: var(--base);
+}
+.vista canvas { filter: saturate(1.27) brightness(1.08) contrast(1.025) }
+.continuous .vista::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, #02092192 max(6%, 50% - 355px),
+      #02092192 min(94%, 50% + 355px), transparent),
+    linear-gradient(#040d2659, #03122960 65%, #06132b42);
+  opacity: var(--read);
+  pointer-events: none;
+  z-index: -1;
+}
+.continuous .identity { opacity: clamp(0, 1 - 1.65 * var(--read), 1) }
+.continuous .work, .continuous .foot {
+  max-width: 690px;
+  color: var(--ink);
+  --dim: #dfe3ee;
+  --nav: #faf8f2;
+  text-shadow: 0 1px 6px #020915ad;
+}
+.continuous .stories { padding-top: 48px }
+.continuous .foot { border-color: #fff5dd4d }
 @media (min-width: 901px) {
-  .continuous .vista {
-    position: sticky;
-    top: 0;
-    overflow: visible;
-    background: none;
-    --frame: calc(100% - 31% * var(--read));
-    --drift: calc(-10% * var(--read));
-    --height: calc(var(--scene-height) + (100svh - var(--scene-height)) * var(--read));
-  }
-  .continuous .vista canvas, .continuous .vista::after {
-    width: var(--frame);
-    height: var(--height);
-    left: var(--drift);
-  }
-  .continuous .vista::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: var(--drift);
-    height: var(--height);
-    width: calc(100% - var(--drift));
-    background: radial-gradient(ellipse 34% 56% at 54% 48%, #b980b311, transparent),
-      radial-gradient(ellipse 54% 45% at 99% 45%, #12376552,transparent),
-      linear-gradient(90deg,transparent 36%,#070e1b29 42%,#070e1bc9 51.5%,var(--base) 62.5%);
-    opacity: var(--read);
-    pointer-events: none;
-  }
-  .continuous .identity {
-    width: calc(100% - 55% * var(--read));
-    top: calc(var(--height) * .226);
-    opacity: calc(1 - var(--bank));
-  }
-  .continuous .display { font-size: calc(var(--display) * (1 - .48 * var(--read))) }
-  .continuous .topline { position: relative; width: calc(90% - 51% * var(--read)); margin-left: 5% }
-  .continuous .work { padding-top: 16vh; pointer-events: none }
-  .continuous .bar, .continuous .stories { pointer-events: auto }
-  .continuous .bar {
-    margin-left: calc(50% * var(--read));
-    transform: translateY(var(--slide, -16vh));
-    text-shadow: 0 1px 6px #030717;
-  }
-  .continuous .stories { position: relative; width: 48%; margin-right: 0 }
-  .continuous .bar { padding-left: calc(2% * var(--read)) }
-  .continuous .foot { width: min(44%,590px); margin-right: max(6%,50% - 590px) }
-  .continuous .bar::before {
-    inset: -10px -6vw -26px -4vw;
-    mask-image: linear-gradient(90deg,transparent,black 4vw);
-    opacity: max(0,var(--read) * 5 - 4);
-  }
   .tabs { font-size: clamp(15px,1.3vw,18px); gap: clamp(14px,1.7vw,28px) }
   .control input { width: clamp(52px,7vw,112px) }
   .control button { width: clamp(32px,3vw,44px) }
 }
 @media (min-width:901px) and (max-width:1070px) {
   .tabs { font-size: 14px; gap: 12px }
-  .continuous .bar { padding-left: 0 }
   .control input { width: 48px }
   .control button { width: 30px }
   .bar { gap: 8px }
@@ -298,24 +280,58 @@ body { --read: 0; --bank: 0; overflow-x: clip }
   .heading { column-gap: 10px }
   .period { font-size: .8rem }
 }
-@media (max-width: 900px) and (min-height: 560px) {
-  .continuous { --peek: max(31vw,clamp(155px,22svh,215px)); --offset: calc(var(--peek) + var(--overlap)) }
-  .continuous .vista { position: sticky; top: calc(var(--peek) - max(420px,var(--scene-height))); z-index: 2 }
-  .continuous .vista canvas, .continuous .vista::after {
-    top: auto;
-    bottom: 0;
-    height: clamp(var(--peek),var(--remaining,100%),100%);
-    object-position: center 89%;
-  }
-  .continuous .work { z-index: auto }
-  .continuous .bar { top: var(--offset) }
-  .continuous .bar::before { background: linear-gradient(var(--base) 79%,transparent); opacity: min(1,var(--read) * 2) }
-  .continuous :is(.chapter,.entry) { scroll-margin-top: calc(var(--offset) + 106px) }
+@media (max-width: 720px) {
+  .continuous :is(.chapter,.entry) { scroll-margin-top: 68px }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body:not([data-paused]) .identity { transition: opacity 480ms }
   html { scroll-behavior: smooth }
   a, button { transition: color var(--feedback) }
   .heading h3 span { transition: transform var(--feedback) }
   .heading a:is(:hover,:focus-visible) span { transform: translate(3px,-3px) }
+}
+
+.home .topline {
+  position: fixed;
+  z-index: 8;
+  inset: 0 0 auto;
+  width: 100%;
+  padding: clamp(10px, 2svh, 24px) 5%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  isolation: isolate;
+}
+.home .topline::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -22px;
+  background: linear-gradient(#070e1b 72%, transparent);
+  opacity: var(--read);
+  pointer-events: none;
+  z-index: -1;
+}
+.summit { justify-self: start }
+.topline .socials { justify-self: end; gap: 6px }
+.socials a { display: grid; place-items: center; min-width: 38px; height: 40px }
+.socials a:last-child { margin-left: 10px }
+.socials svg { width: 21px; fill: currentColor; filter: drop-shadow(0 1px 4px #05091966) }
+.bar { justify-content: center }
+.bar[hidden] { display: none }
+@media (max-width: 720px) {
+  .home .topline {
+    grid-template-columns: 1fr auto;
+    padding-block: 6px;
+    transform: translateY(calc(-46px * var(--read)));
+  }
+  .home .tabs { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; width: min(100%, 380px); justify-self: center }
+  .home .topline::before { background: linear-gradient(#070e1b 81%, transparent) }
+  .home .identity { top: max(23%, 148px) }
+  .topline .socials { gap: 2px }
+  .socials svg { width: 19px }
+}
+@media (max-width: 900px) and (max-height: 559px) {
+  .continuous .bar { top: 50px }
+  .continuous :is(.chapter,.entry) { scroll-margin-top: 88px }
+}
+@media (min-width: 901px) and (max-height: 630px) {
+  .continuous .identity { top: max(125px, 23svh) }
 }

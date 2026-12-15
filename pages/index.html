@@ -4,21 +4,16 @@ home: true
 permalink: /
 ---
 
+{% include valley/topline.html %}
 <header class="vista">
   <canvas role="img" aria-label="A man and an orange tabby watch the mountain valley. Further down, the peaks reflect in a lake where koi swim beneath the lilies."></canvas>
-  {% include valley/topline.html %}
   <div class="identity">
     <h1 class="display">Siddhartha <em>G</em></h1>
     <p class="label">Software Engineer</p>
   </div>
 </header>
 <main class="column work" id="work">
-  <div class="bar">
-    <nav class="tabs" aria-label="Portfolio sections">
-      {% for chapter in site.data.valley %}
-        <a href="#{{ chapter.id }}">{{ chapter.title }}</a>
-      {% endfor %}
-    </nav>
+  <div class="bar" hidden>
     <div class="control" role="group" aria-label="Landscape lighting"></div>
   </div>
   <div class="stories">

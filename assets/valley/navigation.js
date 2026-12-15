@@ -1,10 +1,8 @@
-// Resize the original view as the reading column enters. The valley and
-// lighting stay on one canvas, including when arriving via a direct link.
+// Fade the landscape behind the text without changing the camera framing.
 (() => {
-  const work = document.querySelector('.work');
   const vista = document.querySelector('.vista');
-  const bar = work.querySelector('.bar');
-  const links = Array.from(bar.querySelectorAll('a'));
+  const header = document.querySelector('.topline');
+  const links = Array.from(header.querySelectorAll('.tabs a[href^="#"]'));
   const chapters = links.map(link => document.querySelector(link.hash));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const bend = document.querySelector('#fox-tagger');
@@ -15,37 +13,28 @@
   let queued = false, active, previous;
   function sync() {
     queued = false;
-    const distance = Math.max(1, innerWidth > 900 ? innerHeight * .29 : work.offsetTop * .6);
-    const progress = Math.min(1, Math.max(0, scrollY / distance));
-    const eased = reduce.matches ? Number(progress >= .5) : progress*progress*(3-2*progress);
-    const edge = bar.getBoundingClientRect().bottom + innerHeight * .22;
+    const eased = between(scrollY, 0, vista.offsetHeight * .46);
+    const barBottom = header.getBoundingClientRect().bottom;
+    const edge = barBottom + innerHeight * .22;
     const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const at = node => node.getBoundingClientRect().top + scrollY;
-    const barBottom = bar.getBoundingClientRect().bottom;
     const lastStop = Math.min(at(chapters[2]) - barBottom, document.documentElement.scrollHeight - innerHeight);
     // Settle the dissolve even if scrolling stops exactly between viewpoints.
     const bank = Number(bend.getBoundingClientRect().top < Math.min(edge, innerHeight * .55));
     // Keep a full sweep into the pond even when the final chapter is short.
     const start = Math.min(at(chapters[1]) - barBottom, lastStop - innerHeight * .85);
     const water = between(scrollY, start, lastStop);
-    document.body.style.setProperty('--bank', bank);
     valleyClock.lookDown(bank, water);
-    const index = end ? chapters.length - 1 :
+    const index = scrollY < vista.offsetHeight * .38 ? -1 : end ? chapters.length - 1 :
       Math.max(0, chapters.filter(section => section.getBoundingClientRect().top <= edge).length - 1);
     if (index !== active) {
       links[active]?.removeAttribute('aria-current');
-      links[index].setAttribute('aria-current','location');
+      links[index]?.setAttribute('aria-current','location');
       active = index;
     }
     if (previous !== eased) {
       document.body.style.setProperty('--read', eased);
       previous = eased;
-    }
-    if (innerWidth > 900) {
-      const shift = Math.min(0, scrollY - innerHeight * .16);
-      bar.style.setProperty('--slide', shift+'px');
-    } else {
-      vista.style.setProperty('--remaining', Math.max(0, vista.offsetHeight - scrollY) + 'px');
     }
   }
   function requestSync() {
