@@ -1,0 +1,103 @@
+/* Valley · shared values for the portfolio and its field guide */
+@font-face {
+  font-family: Instrument;
+  src: url("instrument-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url("instrument-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Latin web fonts, self-hosted. Newsreader uses the 40 and 24 optical
+   sizes for titles and italic introductions respectively. */
+@font-face {
+  font-family: Newsreader;
+  src: url("newsreader-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("newsreader-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("hanken.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --base: #070e1b;
+  --ink: #fff5dd;
+  --gold: #ffcd85;
+  --copy: #e3e4ee;
+  --nav: #d8d9e1;
+  --dim: #b3bbcf;
+  --line: #bccde132;
+  --dusk: #d2c3ed;
+  --night: #8a93ec;
+  --rule: 1px solid var(--line);
+  --light-track: linear-gradient(to right, var(--gold), var(--dusk) 55%, var(--night));
+  --sky: linear-gradient(#081839, #273444 55%, var(--base));
+  --veil: linear-gradient(#03092757, transparent 42%, transparent 81%, #070e1b3d 87%, var(--base) 99.9%);
+
+  --signature: Instrument, Georgia, serif;
+  --serif: Newsreader, Georgia, serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --display: min(8.7vw, 172px);
+  --heading: clamp(1.875rem, 2.75vw, 2.75rem);
+  --feature: clamp(2.375rem, 3.85vw, 3.875rem);
+  --lead: clamp(1.4rem, 1.92vw, 1.875rem);
+  --label: clamp(12px, 1vw, 22px);
+  --body: clamp(1rem, .91rem + .2vw, 1.125rem);
+  --meta: 15px;
+  --tab: 17px;
+  --tracking-display: -.029em;
+  --tracking-heading: -.026em;
+  --tracking-label: .26em;
+
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 30px;
+  --space-6: 54px;
+  --space-7: 70px;
+  --gutter: 6%;
+  --measure: 660px;
+  --column: 1180px;
+  --scene-height: max(56.28vw, min(78svh, 141vw));
+  --overlap: max(-3.6vw, -76px);
+  --title-y: 23.4%;
+  --mark: 48px;
+  --shade: #849cc8;
+  --glyph: clamp(7px, .64vw, 9px);
+  --illustration: calc(var(--glyph) * 15.65);
+
+  --feedback: 220ms;
+  --light-change: 1900ms;
+  --cycle: 84s;
+  --fps: 20;
+}
+@media (max-aspect-ratio: 6/5) {
+  :root { --title-y: 22%; --display: 12vw; }
+}
+@media (max-width: 780px) {
+  :root { --title-y: 23%; --mark: 36px; --glyph: 6px; --illustration: calc(var(--glyph) * 15.65); --meta: 14px; --tab: 15px; }
+}
+@media (max-width: 600px) {
+  :root {
+    --title-y: 22.5%;
+    --glyph: 5px;
+    --display: 17vw;
+    --label: 10px;
+    --tracking-label: .22em;
+    --overlap: -15px;
+  }
+}

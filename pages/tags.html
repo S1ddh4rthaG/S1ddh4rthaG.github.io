@@ -1,7 +1,13 @@
 ---
-layout: page
+layout: reading
 title: Tags
 permalink: /blog/tags
 ---
 
-{% include blog/tags.html %}
+<h1>Tags</h1>
+{% for tag in site.tags %}
+  <h2 id="{{ tag[0] | slugify }}">{{ tag[0] | escape }}</h2>
+  {% for post in tag[1] %}<p><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></p>{% endfor %}
+{% else %}
+  <p>No posts yet. <a href="{{ '/' | relative_url }}#projects">Explore projects →</a></p>
+{% endfor %}

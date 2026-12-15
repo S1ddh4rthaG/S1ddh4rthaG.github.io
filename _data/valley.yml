@@ -1,0 +1,75 @@
+- id: projects
+  title: Projects
+  entries:
+    - id: dhwani-sarathi
+      title: Dhwani Sarathi
+      period: "2023"
+      story: We built a hearing test for schools that children can take on a phone.
+      note: Winner · Smart India Hackathon
+      photo:
+        path: /assets/valley/Hackathon.jpeg
+        alt: Team GPS4 holding the Smart India Hackathon awards in Udaipur
+        caption: The six of us in Udaipur
+        date: December 2023
+
+    - id: botanixcraft
+      title: BotanixCraft
+      period: "2024"
+      story: I built a 3D game editor where you can arrange a scene, adjust the lighting and play it right in your browser.
+      note: Third place and Most Creative Award · SpiderHack
+
+    - id: fox-tagger
+      title: FoxTagger
+      period: "2023"
+      story: In MetaMask, you can tag several addresses as “Food” and set one spending limit for all of them.
+      note: Silver · 11th Inter IIT Tech Meet
+      photo:
+        path: /assets/valley/foxtagger-team.jpeg
+        alt: The FoxTagger team gathered around a computer in the lab
+        caption: Our FoxTagger team in the lab
+        date: "2023"
+
+    - id: areonmart
+      title: AreonMart
+      period: "2024"
+      story: Shop owners can arrange products in a 3D storefront. Each shop gets its own smart contract to handle checkout.
+      note: Web3, NFT and Metaverse track winner · CodeAREA
+
+    - id: bnbcraft
+      title: BNBCraft
+      period: "2024"
+      story: Players can give a friend their copy of a game by transferring its licence. The game files stay put.
+      note: Potential Award · BNB Chain Q1 Hackathon
+
+    - id: sudoaptos
+      title: sudoAPTos
+      period: "2023"
+      story: We brought Aptos accounts into MetaMask so you can review and sign transactions without installing a second wallet.
+      note: Eighth place · 12th Inter IIT Tech Meet
+
+- id: experience
+  title: Experience
+  entries:
+    - id: bny-mellon
+      title: BNY
+      role: SDE II · Global Payments &amp; Trade · Chennai
+      period: July 2024 – present
+      story: Payment processing, client onboarding and ledger integration in Java and Spring Boot.
+
+    - id: swat-lab
+      title: SWAT Lab
+      role: Research Intern · Polytechnique Montréal · Remote
+      period: June – July 2023
+      story: I trained CodeBERT to recognise different kinds of refactoring using over 100,000 examples I collected from open-source projects.
+
+- id: education
+  title: Education
+  entries:
+    - id: iit-tirupati
+      title: IIT Tirupati
+      role: B.Tech. · Computer Science and Engineering
+      period: 2020 – 2024
+      results:
+        - { label: CGPA, value: "9.37", suffix: "/10" }
+        - { label: JEE Advanced, prefix: AIR, value: "1,817" }
+        - { label: JEE Main, prefix: AIR, value: "4,601" }

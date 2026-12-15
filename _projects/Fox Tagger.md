@@ -1,105 +1,27 @@
 ---
-name: Fox Tagger
-tools: [MetaMask Snaps, React, TypeScript, Gatsby.js]
-image: https://images.ctfassets.net/clixtyxoaeas/2rCBWZUhCIH3Ws6APjjIpL/1703354ceb197ccb931b118de1acf08f/Snaps_Spotlights_Feature_Images.png
-description: A MetaMask Snap extension that helps users track and manage their crypto expenditure through smart tagging and usage analytics.
+name: FoxTagger
+tools: [MetaMask Snaps, React, TypeScript, Gatsby, XMTP]
+image: /assets/imgs/FoxTagger.png
+description: A MetaMask Snap that groups payments by tag, tracks spending limits and sends payment requests.
 ---
 
-# Fox Tagger
+# FoxTagger
 
-## An Intelligent Transaction Management Snap for MetaMask
+## 11th Inter IIT Tech Meet · Silver
 
-Fox Tagger is a powerful MetaMask Snap extension designed to revolutionize how users track and manage their cryptocurrency transactions. By enabling users to tag wallet addresses and monitor their expenditures, it provides comprehensive analytics and alerts to help users maintain better control over their crypto spending.
+For the MetaMask Snaps challenge, we built a way to group payments by what you bought, even when the money went to different wallets.
 
-{% include elements/figure.html image="https://images.ctfassets.net/clixtyxoaeas/af97fa66d05c055d5988345d/91a81091be18ced0fffb9b337cc6c436/Screenshot_2023-05-10_at_1.17.17_PM" caption="Fox Tagger Team at work" %}
+{% assign project = site.data.valley.first.entries | where: "id", "fox-tagger" | first %}
+{% include elements/figure.html image=project.photo.path alt=project.photo.alt caption="Our FoxTagger team in the lab, 2023." %}
 
-## Motivation
+## A budget for a tag
 
-With the exponential growth in cryptocurrency adoption through MetaMask, users need better tools to track and organize their transactions. Fox Tagger addresses this need by providing a powerful tagging system that helps users:
+Say you pay three different people for meals. Tag all three addresses **Food** and set one spending limit. Each payment counts towards the same total, and FoxTagger lets you know when you reach it.
 
-- Track expenditure patterns through customizable tags
-- Set spending limits and receive alerts
-- Monitor transaction history with detailed analytics
-- Make informed decisions about their crypto spending
+The Snap keeps a separate set of tags and totals for each sending account. It remembers the last transaction it checked and whether it’s already sent an alert.
 
-## Technical Implementation
+## The companion app
 
-### Architecture
-The project consists of two main components:
-1. **MetaMask Snap Backend**: Handles core functionality using the Snaps API
-2. **Gatsby.js Frontend**: Provides the user interface and companion DApp
+We used React and Gatsby to chart spending by tag. We also added payment requests over XMTP. If you cover dinner, you can ask a friend for their share in ETH.
 
-### Key Features
-- **Persistence Storage**: Maintains user tags and transaction data
-- **Smart Notifications**: Alerts users about spending limits and transaction updates
-- **Cron Jobs**: Automated monitoring and reporting of transaction patterns
-- **Transaction Insights**: Real-time analysis and visualization of spending patterns
-- **XMTP Protocol**: Enables secure user-to-user payment requests
-
-### Data Structure
-```json
-{
-  "from_account0": {
-    "mainMapping": {
-      "to_account0": ["tag0", "tag1"]
-    },
-    "usage": {
-      "tag0": {
-        "limit": "100000000000",
-        "used": "800000",
-        "notified": false
-      }
-    },
-    "latestHash": "transaction_hash0"
-  }
-}
-```
-
-## Key Features
-
-### Tag Management
-- Create and manage custom tags for different addresses
-- Organize transactions by categories
-- Track spending patterns by tag
-
-### Analytics Dashboard
-- Visual representation of spending by category
-- Historical transaction analysis
-- Usage trends and patterns
-
-### Smart Alerts
-- Custom spending limit notifications
-- Weekly summary reports
-- Transaction insights and warnings
-
-### Payment Requests
-- Direct ETH amount requests between users
-- XMTP protocol integration for secure messaging
-- Real-time notification system
-
-## Technology Stack
-
-### Frontend
-- Gatsby.js for the web interface
-- React for component architecture
-- TypeScript for type safety
-- Chart.js for analytics visualization
-
-### Backend
-- MetaMask Snaps API
-- XMTP Protocol for messaging
-- Etherscan API integration
-- Smart persistent storage system
-
-## Future Enhancements
-
-The project roadmap includes several exciting features:
-- Machine Learning models for spending prediction
-- Enhanced analytics and visualization
-- Multi-chain support beyond Goerli Testnet
-- Transaction splitting functionality
-- Custom UI improvements using new Snap features
-
-## Links
-
-{% include elements/button.html link="https://github.com/shree675/FoxTagger" text="View on GitHub" icon="fab fa-github" %}
+{% include elements/button.html link="https://github.com/shree675/FoxTagger" text="Source code on GitHub" %}

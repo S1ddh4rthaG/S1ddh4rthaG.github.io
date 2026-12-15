@@ -1,11 +1,24 @@
 ---
-layout: default
+layout: reading
 title: Projects
+description: Six projects from my time at IIT Tirupati, from hearing screening in schools to building games in the browser.
 permalink: /projects/
 weight: 1
 remote_projects: 
-  - git-for-wizards
-  - arduino-visitor-counter
+  - DhwaniSarathi
+  - sudoAPTos
+  - RISC-V-Official
 ---
 
-{% include projects/index.html %}
+<h1>Project index</h1>
+{% for project in site.projects %}
+  <article class="index-item">
+    <h2><a href="{{ project.url | relative_url }}">{{ project.name }} →</a></h2>
+    <p>{{ project.description }}</p>
+    <p class="tools">{{ project.tools | join: ' · ' }}</p>
+  </article>
+{% endfor %}
+<h2>GitHub repositories</h2>
+{% for repo in page.remote_projects %}
+  <p><a href="https://github.com/{{ site.author.github }}/{{ repo }}">{{ repo }} ↗</a></p>
+{% endfor %}

@@ -2,70 +2,33 @@
 name: Dhwani Sarathi
 tools: [React Native, Django, Firebase]
 image: /assets/imgs/DhwaniSarathi.png
-description: A mobile phone-operated app-based audiometer that revolutionizes hearing loss detection in school children.
+description: A phone-based hearing test that plots the quietest sound a child can hear at each pitch.
 ---
 
 # Dhwani Sarathi
 
-## Smart India Hackathon (SiH) 1403: App-Based Audiometer
+## Smart India Hackathon 2023 · Winner
 
-Dhwani Sarathi is a revolutionary mobile application designed to transform how hearing loss is detected and monitored in school children. The project was developed as part of the Smart India Hackathon to address the need for a portable, efficient, and user-friendly audiometry solution.
+We built a mobile audiometer for schools. A child sees one question at a time. A teacher can see the results for the whole class.
 
-{% include elements/figure.html image="https://raw.githubusercontent.com/S1ddh4rthaG/DhwaniSarathi/main/Screenshots/winners.jpeg" caption="SIH Team GPS4 - Techno India NJR Institute of Technology, Udaipur" %}
+{% assign project = site.data.valley.first.entries | where: "id", "dhwani-sarathi" | first %}
+{% include elements/figure.html image=project.photo.path alt=project.photo.alt caption="The six of us after the final in Udaipur, December 2023." %}
 
-## Problem Statement
-{:.mt-5}
+## One ear at a time
 
-Traditional Pure Tone Audiometers used for hearing loss detection are bulky instruments that require significant time for testing. This creates challenges in conducting large-scale hearing tests, particularly in school settings. The need was identified for a hand-held, mobile phone-operated audiometer that could streamline the testing process while maintaining accuracy.
+The app checks the background noise, then plays tones at different pitches and volumes. The child taps **Yes** or **No** to say whether they heard each one. They can replay a tone if they’re unsure.
 
-## Solution
-{:.mt-5}
-### Inception Document
-<div class="embed-responsive embed-responsive-16by9 mb-3">
-<iframe src="https://docs.google.com/gview?url=https://github.com/S1ddh4rthaG/DhwaniSarathi/raw/main/Team%20gps4%20SIH1403.pdf&embedded=true" style="height:600px;width:100%" frameborder="0"></iframe>
-</div>
+{% include elements/figure.html image="/assets/valley/Test_audiometer.png" alt="Two test screens with a highlighted ear, a replay button and large Yes and No buttons" caption="The unmasked and masked tests share the same controls." %}
 
-Dhwani Sarathi provides a comprehensive solution with the following key features:
+## From a test to a class record
 
-- **Pure Tone Audiometry Test**: Conducts professional-grade hearing tests using mobile devices
-- **Results Analysis & Interpretation**: Provides detailed analysis and interpretation of test results
-- **Classroom Management System**: Enables educators to manage and track student hearing health
-- **Doctor Connectivity**: Helps users connect with nearby hearing specialists
-- **Document Digitization**: Converts physical audiometry documents into digital format
-- **Preliminary Checks**: Ensures optimal testing conditions through environmental and device checks
+The app plots the quietest tone the child heard at each pitch on an audiogram. Teachers can pull up each child’s results from a class list, add an older paper audiogram and find nearby hearing specialists.
 
-## Technical Implementation
-{:.mt-5}
+We built the test in React Native and used Django and Firebase to manage student records and sync results.
 
-### Frontend (React Native)
-- Built using React Native for cross-platform compatibility
-- Implemented pure tone generation and analysis
-- User-friendly interface with step-by-step test guidance
-- Real-time data visualization for test results
+### Team GPS4
 
-### Backend (Django)
-- RESTful API implementation for data management
-- Secure user authentication and authorization
-- Data analytics and reporting system
-- Integration with external services
+Siddhartha Gandu, Sachin Kumar Sahu, Palivela Ganesh Priyatham, Preethi Varsha Marivina, Swami Ramchandra Kedari and Sirish Sekhar.
 
-### Additional Technologies
-- Firebase for user management and real-time data sync
-- Machine learning models for audiogram digitization
-- Google Maps integration for doctor location services
-
-## Team Members
-{:.mt-5}
-
-This project was developed by a talented team of six members:
-- Siddhartha Gandu
-- Sachin Kumar Sahu
-- Palivela Ganesh Priyatham
-- Preethi Varsha Marivina
-- Swami Ramchandra Kedari
-- Sirish Sekhar
-
-## Links
-{:.mt-5}
-
-{% include elements/button.html link="https://github.com/S1ddh4rthaG/DhwaniSarathi" text="View on GitHub" icon="fab fa-github" %}
+{% include elements/button.html link="https://github.com/S1ddh4rthaG/DhwaniSarathi/raw/main/Team%20gps4%20SIH1403.pdf" text="Read our proposal (PDF)" %}
+{% include elements/button.html link="https://github.com/S1ddh4rthaG/DhwaniSarathi" text="Source code on GitHub" %}

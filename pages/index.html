@@ -1,0 +1,70 @@
+---
+layout: valley
+home: true
+permalink: /
+---
+
+<header class="vista">
+  <canvas role="img" aria-label="A man and an orange tabby watch the mountain valley. Further down, the peaks reflect in a lake where koi swim beneath the lilies."></canvas>
+  {% include valley/topline.html %}
+  <div class="identity">
+    <h1 class="display">Siddhartha <em>G</em></h1>
+    <p class="label">Software Engineer</p>
+  </div>
+</header>
+<main class="column work" id="work">
+  <div class="bar">
+    <nav class="tabs" aria-label="Portfolio sections">
+      {% for chapter in site.data.valley %}
+        <a href="#{{ chapter.id }}">{{ chapter.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="control" role="group" aria-label="Landscape lighting"></div>
+  </div>
+  <div class="stories">
+    {% for chapter in site.data.valley %}
+      <section class="chapter" id="{{ chapter.id }}" aria-labelledby="{{ chapter.id }}-title">
+        <h2 id="{{ chapter.id }}-title">{{ chapter.title }}</h2>
+        {% for entry in chapter.entries %}
+          <article class="entry" id="{{ entry.id }}" aria-labelledby="{{ entry.id }}-title">
+            <header class="heading">
+              <h3 id="{{ entry.id }}-title">
+                {% if chapter.id == 'projects' %}
+                  <a href="{{ '/projects/' | append: entry.id | relative_url }}">{{ entry.title }} <span aria-hidden="true">↗</span></a>
+                {% else %}
+                  {{ entry.title }}
+                {% endif %}
+              </h3>
+              <span class="period">{{ entry.period }}</span>
+            </header>
+            {% if entry.role %}<p class="role">{{ entry.role }}</p>{% endif %}
+            {% if entry.story %}<div class="story">{{ entry.story | markdownify }}</div>{% endif %}
+            {% if entry.results %}
+              <dl class="results">
+                {% for result in entry.results %}
+                  <div>
+                    <dt>{{ result.label }}</dt>
+                    <dd>{% if result.prefix %}<small>{{ result.prefix }}</small> {% endif %}{{ result.value }}{% if result.suffix %}<small>{{ result.suffix }}</small>{% endif %}</dd>
+                  </div>
+                {% endfor %}
+              </dl>
+            {% endif %}
+            {% if entry.note %}<p class="note">{{ entry.note }}</p>{% endif %}
+            {% if entry.photo %}
+              <figure class="memory">
+                <a href="{{ entry.photo.path | relative_url }}" aria-label="Open the full {{ entry.title | escape }} team photo">
+                  <img src="{{ entry.photo.path | relative_url }}" loading="lazy" decoding="async" alt="{{ entry.photo.alt | escape }}">
+                </a>
+                <figcaption>{{ entry.photo.caption }} <span>{{ entry.photo.date }}</span></figcaption>
+              </figure>
+            {% endif %}
+          </article>
+        {% endfor %}
+        {% if chapter.id == 'experience' %}
+          <p class="paper">I co-authored <a href="https://doi.org/10.1109/ICPC66645.2025.00052">LLM2FedLLM ↗</a> (ICPC 2025), a paper on simulating federated learning for software engineering tasks.</p>
+          <a class="more" href="{{ '/about/' | relative_url }}#experience">More about my work →</a>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+</main>

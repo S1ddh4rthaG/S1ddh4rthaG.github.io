@@ -1,0 +1,8 @@
+{% if include.image contains '://' %}
+<a class="back" href="{{ include.image | escape }}">{{ include.caption | escape }} ↗</a>
+{% else %}
+<figure>
+  <img loading="lazy" decoding="async" src="{{ include.image | relative_url }}" alt="{{ include.alt | default: include.caption | escape }}">
+  <figcaption>{{ include.caption | escape }}</figcaption>
+</figure>
+{% endif %}

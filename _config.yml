@@ -1,10 +1,10 @@
 ### Site Settings ###
 title               : Siddhartha G
+url                 : "https://s1ddh4rthag.github.io"
 description         : >-
-                      Software Engineer at BNY Mellon | IIT Tirupati CSE '24
+                      Siddhartha G, software engineer in Chennai. My work spans payment processing, browser games and a hearing screening app for schools.
 baseurl             : ""            
 repository          : S1ddh4rthaG/S1ddh4rthaG.github.io     
-remote_theme        : yousinix/portfolYOU
 open_new_tab        : true                    
 
 ### Plugins ###
@@ -16,7 +16,7 @@ plugins:
 nav_exclude:                                            # The following paths are excluded from navbar
   - pages/tags.html
   - pages/404.html
-  - pages/index.md
+  - pages/index.html
 
 
 ### Author Info ###
@@ -59,7 +59,7 @@ defaults:
       path: ""
       type: "projects"
     values:
-      layout: "page"
+      layout: "case-study"
   - scope:
       path: ""
       type: "posts"
@@ -69,6 +69,13 @@ defaults:
 
 ### Exclude from processing ###
 exclude:
+  - _local
+  - _backups
+  - _prototypes
+  - references
+  - assets/css/style.scss
+  - Gemfile
+  - Gemfile.lock
   - README.md
   - CONTRIBUTING.md
   - LICENSE

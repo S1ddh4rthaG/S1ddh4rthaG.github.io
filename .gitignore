@@ -1,5 +1,7 @@
 # Local Site Directories
 _site/
+_backups/
+_local/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
