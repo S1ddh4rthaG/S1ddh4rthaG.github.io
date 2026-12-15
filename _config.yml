@@ -73,6 +73,8 @@ exclude:
   - _backups
   - _prototypes
   - references
+  - assets/SiddharthaG_Resume.pdf
+  - assets/valley/SiddharthaGv2026.pdf
   - assets/css/style.scss
   - Gemfile
   - Gemfile.lock

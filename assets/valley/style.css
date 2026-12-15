@@ -312,7 +312,6 @@ body { --read: 0; overflow-x: clip }
 .summit { justify-self: start }
 .topline .socials { justify-self: end; gap: 6px }
 .socials a { display: grid; place-items: center; min-width: 38px; height: 40px }
-.socials a:last-child { margin-left: 10px }
 .socials svg { width: 21px; fill: currentColor; filter: drop-shadow(0 1px 4px #05091966) }
 .bar { justify-content: center }
 .bar[hidden] { display: none }

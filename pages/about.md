@@ -14,12 +14,6 @@ In my final year at IIT Tirupati, I worked on a [hearing test for schools]({{ '/
 
 I’m always up for a game of chess, badminton or table tennis.
 
-<div class="text-center my-4">
-  <a href="{{ '/assets/valley/SiddharthaGv2026.pdf' | relative_url }}" class="btn btn-outline-primary btn-lg custom-resume-btn" download>
-    <i class="fas fa-file-pdf mr-2"></i> Download my résumé (PDF)
-  </a>
-</div>
-
 <br/>
 <br/>
 
