@@ -2,14 +2,14 @@
 name: FoxTagger
 tools: [MetaMask Snaps, React, TypeScript, Gatsby, XMTP]
 image: /assets/imgs/FoxTagger.png
-description: A MetaMask Snap that groups payments by tag, tracks spending limits and sends payment requests.
+description: A budgeting tool for MetaMask that tracks spending across wallet addresses and supports payment requests in ETH.
 ---
 
 # FoxTagger
 
-## 11th Inter IIT Tech Meet · Silver
+## 11th Inter IIT Tech Meet · Silver Medal
 
-For the MetaMask Snaps challenge, we built a way to group payments by what you bought, even when the money went to different wallets.
+We built FoxTagger so a single budget could cover payments to several wallets. Each address can carry more than one tag, and each tag has its own spending limit.
 
 {% assign project = site.data.valley.first.entries | where: "id", "fox-tagger" | first %}
 {% include elements/figure.html image=project.photo.path alt=project.photo.alt caption="Our FoxTagger team in the lab, 2023." %}

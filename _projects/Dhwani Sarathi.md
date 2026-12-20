@@ -2,14 +2,14 @@
 name: Dhwani Sarathi
 tools: [React Native, Django, Firebase]
 image: /assets/imgs/DhwaniSarathi.png
-description: A phone-based hearing test that plots the quietest sound a child can hear at each pitch.
+description: A hearing test children can take on a phone, with a classroom view so teachers can monitor the whole group.
 ---
 
 # Dhwani Sarathi
 
 ## Smart India Hackathon 2023 · Winner
 
-We built a mobile audiometer for schools. A child sees one question at a time. A teacher can see the results for the whole class.
+The brief was to build a hearing test for a mobile phone. We also wanted a teacher to be able to run a screening for an entire class. We added a classroom view that shows who has finished and lets the teacher open each child’s hearing chart.
 
 {% assign project = site.data.valley.first.entries | where: "id", "dhwani-sarathi" | first %}
 {% include elements/figure.html image=project.photo.path alt=project.photo.alt caption="The six of us after the final in Udaipur, December 2023." %}

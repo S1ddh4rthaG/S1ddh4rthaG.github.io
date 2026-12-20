@@ -2,18 +2,18 @@
 name: BotanixCraft
 tools: [Three.js, React, Solidity, Spiderchain]
 image: /assets/imgs/BotanixCraft.png
-description: A browser-based 3D editor, game player and marketplace built for SpiderHack.
+description: Build, playtest and sell 3D games on Botanix, with all game assets stored onchain.
 ---
 
 # BotanixCraft
 
 ## SpiderHack 2024 · Third place and Most Creative Award
 
-I wanted to keep the gap between editing a level and playing it as small as possible. In BotanixCraft, you can move an object, change the lighting and try the level without leaving the browser.
+We built a browser editor and a game store on Botanix. You can build a level, play it as you go and publish the finished game with all its assets onchain.
 
 ## Inside the editor
 
-I used React for the editor controls and React Three Fiber to connect them to the Three.js scene. The editor shows lighting changes as you make them. In play mode, collision detection determines where the player can move.
+We used React for the editor controls and React Three Fiber to connect them to the Three.js scene. You can adjust the lighting as you build, then switch to play mode to see where a player can go.
 
 ## Publishing a game
 

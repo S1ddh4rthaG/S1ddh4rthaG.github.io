@@ -6,126 +6,97 @@ permalink: /about/
 weight: 3
 ---
 
-# About me
+# about me
 
-I’m **Siddhartha**, a software engineer based in Chennai. At BNY, I work on the path a payment takes from a client’s file to a ledger entry. I mostly use Java and Spring Boot.
+i’m Siddhartha. i live in Chennai and work on BNY’s Global Payments &amp; Trade team.
 
-In my final year at IIT Tirupati, I worked on a [hearing test for schools]({{ '/projects/dhwani-sarathi' | relative_url }}) and a [3D game editor]({{ '/projects/botanixcraft' | relative_url }}). Both started as hackathon projects.
+i studied computer science at IIT Tirupati. most of the [projects]({{ '/#projects' | relative_url }}) here are things my friends and i built together at hackathons.
 
-I’m always up for a game of chess, badminton or table tennis.
-
-<br/>
-<br/>
+away from the keyboard, i’m usually up for chess, badminton or table tennis.
 
 ### [Skills](#skills)
 
-<div class="row row-cols-1 row-cols-md-3 g-3">
-  <div class="col mb-3">
-    <div class="card h-100">
-      <div class="card-body">
-        <h6 class="card-title fw-bold border-bottom pb-2 mb-3">Languages</h6>
-        <div class="row g-2">
-          <div class="col-12">
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">C</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">C++</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Java</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Python</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">JavaScript</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">TypeScript</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">SQL</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="col mb-3">
-    <div class="card h-100">
-      <div class="card-body">
-        <h6 class="card-title fw-bold border-bottom pb-2 mb-3">Libraries and frameworks</h6>
-        <div class="row g-2">
-          <div class="col-12">
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Spring Boot</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">React</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">React Native</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Django</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Next.js</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">C++ STL</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="col mb-3">
-    <div class="card h-100">
-      <div class="card-body">
-        <h6 class="card-title fw-bold border-bottom pb-2 mb-3">Databases</h6>
-        <div class="row g-2">
-          <div class="col-12">
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">MySQL</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Oracle</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Redis</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">MongoDB</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="col mb-3">
-    <div class="card h-100">
-      <div class="card-body">
-        <h6 class="card-title fw-bold border-bottom pb-2 mb-3">Deployment and monitoring</h6>
-        <div class="row g-2">
-          <div class="col-12">
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Git</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">GitLab CI/CD</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">GitHub Actions</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Google App Engine</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Splunk</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">AppDynamics</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="col mb-3">
-    <div class="card h-100">
-      <div class="card-body">
-        <h6 class="card-title fw-bold border-bottom pb-2 mb-3">Machine learning</h6>
-        <div class="row g-2">
-          <div class="col-12">
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">PyTorch</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">LLMs</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Federated learning</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="col mb-3">
-    <div class="card h-100">
-      <div class="card-body">
-        <h6 class="card-title fw-bold border-bottom pb-2 mb-3">Computer science</h6>
-        <div class="row g-2">
-          <div class="col-12">
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Data structures and algorithms</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">REST APIs</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Microservices</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Object-oriented programming</span>
-            <span class="badge rounded-pill bg-light text-dark border me-1 mb-1">Networks</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="skill-grid">
+  <section>
+    <h4>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+      Languages
+    </h4>
+    <ul>
+      <li>C</li>
+      <li>C++</li>
+      <li>Java</li>
+      <li>Python</li>
+      <li>JavaScript</li>
+      <li>TypeScript</li>
+      <li>SQL</li>
+    </ul>
+  </section>
+  <section>
+    <h4>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+      Libraries and frameworks
+    </h4>
+    <ul>
+      <li>Spring Boot</li>
+      <li>React</li>
+      <li>React Native</li>
+      <li>Django</li>
+      <li>Next.js</li>
+      <li>C++ STL</li>
+    </ul>
+  </section>
+  <section>
+    <h4>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"/></svg>
+      Databases
+    </h4>
+    <ul>
+      <li>MySQL</li>
+      <li>Oracle</li>
+      <li>Redis</li>
+      <li>MongoDB</li>
+    </ul>
+  </section>
+  <section>
+    <h4>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h4v4H3zM3 15h4v4H3zM17 3h4v4h-4zM17 17h4v4h-4zM7 7l10-2M7 17l10 2M7 7l10 12M7 17L17 5"/></svg>
+      Machine learning
+    </h4>
+    <ul>
+      <li>PyTorch</li>
+      <li>LLMs</li>
+      <li>Federated learning</li>
+    </ul>
+  </section>
+  <section>
+    <h4>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+      Deployment and monitoring
+    </h4>
+    <ul>
+      <li>Git</li>
+      <li>GitLab CI/CD</li>
+      <li>GitHub Actions</li>
+      <li>Google App Engine</li>
+      <li>Splunk</li>
+      <li>AppDynamics</li>
+    </ul>
+  </section>
+  <section>
+    <h4>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg>
+      Computer science
+    </h4>
+    <ul>
+      <li>Data structures and algorithms</li>
+      <li>REST APIs</li>
+      <li>Microservices</li>
+      <li>Object-oriented programming</li>
+      <li>Networks</li>
+    </ul>
+  </section>
 </div>
-
-<br />
-<br />
 
 ### [Experience](#experience)
 
@@ -135,13 +106,14 @@ I’m always up for a game of chess, badminton or table tennis.
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start mb-1">
           <h5 class="card-title mb-0">BNY</h5>
-          <span class="badge" style="font-size: 0.93em;">July 2024 – present</span>
         </div>
-        <h6 class="text-muted">SDE II · Global Payments &amp; Trade</h6>
+        <h6 class="text-muted">Global Payments &amp; Trade · Chennai</h6>
+        {% include valley/career.html %}
         <ul class="card-text text-small mt-2">
-          <li>Automated file replays across five payment rails, cutting incidents by 40%. The service processes over 500 transactions per second.</li>
-          <li>I automated client onboarding and added an audit trail for each file. The service handles over 300 requests per second and cut manual work by 40%.</li>
-          <li>A prototype I built turns customer enquiries into SQL queries. The team adopted it across the platform, cutting average response time by 95%.</li>
+          <li>i started in payments, automating file replays across five payment rails. incidents fell by 40% on a service that processes over 500 transactions a second.</li>
+          <li>i built a client onboarding service that records every step a file goes through. it handles 300+ requests a second and cut manual work by 40%.</li>
+          <li>i worked on AI agents. my prototype for turning customer enquiries into SQL queries went into use across the platform. average response time fell by 95%.</li>
+          <li>i also helped connect a few business workflows to BNY’s global ledger.</li>
         </ul>
       </div>
     </div>
@@ -151,11 +123,11 @@ I’m always up for a game of chess, badminton or table tennis.
           <h5 class="card-title mb-0">
             SWAT Lab · Polytechnique Montréal
           </h5>
-        <span class="badge" style="font-size: 0.93em;">June – July 2023</span>
+        <span class="badge">June – July 2023</span>
         </div>
         <h6 class="text-muted">Research Intern · Remote</h6>
         <ul class="card-text text-small mt-2">
-          <li>I gathered over 100,000 examples of refactoring from open-source repositories. I used them to train CodeBERT to distinguish changes such as renaming a method and extracting one.</li>
+          <li>i trained CodeBERT on 100,000+ examples from open-source projects to recognise changes like renaming a method or extracting one.</li>
         </ul>
       </div>
     </div>
@@ -203,12 +175,12 @@ I’m always up for a game of chess, badminton or table tennis.
           <h5 class="card-title mb-0">
             Indian Institute of Technology Tirupati
           </h5>
-        <span class="badge" style="font-size: 0.93em;">2020 – 2024</span>
+        <span class="badge">2020 – 2024</span>
         </div>
         <h6 class="text-muted">
           Bachelor of Technology in Computer Science and Engineering
         </h6>
-        <span class="badge rounded-pill border ms-2" style="font-size: 1em;">CGPA 9.37/10</span>
+        <span class="badge rounded-pill border ms-2">CGPA 9.37/10</span>
         <div>
           <h6 class="mt-3 mb-1 font-weight-bold">Selected courses</h6>
             <div class="row">
@@ -228,28 +200,32 @@ I’m always up for a game of chess, badminton or table tennis.
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start mb-1">
           <h5 class="card-title mb-0">Narayana Junior College</h5>
-          <span class="badge" style="font-size: 0.93em;">2018 – 2020</span>
+          <span class="badge">2018 – 2020</span>
         </div>
         <h6 class="text-muted">Class 12 (BIEAP)
         </h6>
-          <span class="badge rounded-pill border ms-2" style="font-size: 1em;">98%</span>
+          <span class="badge rounded-pill border ms-2">98%</span>
       </div>
     </div>
     <div class="card mb-2">
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start mb-1">
           <h5 class="card-title mb-0">Loyola Public School, Guntur</h5>
-          <span class="badge" style="font-size: 0.93em;">2008 – 2018</span>
+          <span class="badge">2008 – 2018</span>
         </div>
         <h6 class="text-muted">Class 10 (ICSE)
         </h6>
-          <span class="badge rounded-pill border ms-2" style="font-size: 1em;">96.5%</span>
+          <span class="badge rounded-pill border ms-2">96.5%</span>
       </div>
     </div>
   </div>
 </div>
 
 <br />
+
+### [References](#references)
+
+{% include valley/references.html %}
 
 ### [Hackathons](#hackathons)
 
@@ -268,7 +244,7 @@ I’m always up for a game of chess, badminton or table tennis.
       <div class="card-body">
         <h5><a href="{{ '/projects/botanixcraft' | relative_url }}">BotanixCraft →</a></h5>
         <h6>SpiderHack · Third place and Most Creative Award · 2024</h6>
-        <p>I built a 3D level editor and a game player that run in the same browser tab.</p>
+        <p>i built a 3D level editor and a game player that run in the same browser tab.</p>
       </div>
     </div>
   </div>
@@ -277,7 +253,7 @@ I’m always up for a game of chess, badminton or table tennis.
       <div class="card-body">
         <h5><a href="{{ '/projects/bnbcraft' | relative_url }}">BNBCraft →</a></h5>
         <h6>BNB Chain Q1 Hackathon · Potential Award · 2024</h6>
-        <p>We stored game files on BNB Greenfield so players could transfer a licence without copying the files.</p>
+        <p>we stored game files on BNB Greenfield so players could transfer a licence without copying the files.</p>
       </div>
     </div>
   </div>
@@ -286,7 +262,7 @@ I’m always up for a game of chess, badminton or table tennis.
       <div class="card-body">
         <h5><a href="{{ '/projects/areonmart' | relative_url }}">AreonMart →</a></h5>
         <h6>CodeAREA · Web3, NFT and Metaverse track winner · 2024</h6>
-        <p>Publishing a 3D shop also sets up its checkout contract on Areon.</p>
+        <p>publishing a 3D shop also sets up its checkout contract on Areon.</p>
       </div>
     </div>
   </div>
@@ -295,7 +271,7 @@ I’m always up for a game of chess, badminton or table tennis.
       <div class="card-body">
         <h5><a href="{{ '/projects/dhwani-sarathi' | relative_url }}">Dhwani Sarathi →</a></h5>
         <h6>Smart India Hackathon · Winner, SIH1403 · 2023</h6>
-        <p>Our team built a mobile audiometer that gives teachers a class list and children a simple Yes or No test.</p>
+        <p>our team built a mobile audiometer that gives teachers a class list and children a simple Yes or No test.</p>
       </div>
     </div>
   </div>
@@ -304,7 +280,7 @@ I’m always up for a game of chess, badminton or table tennis.
       <div class="card-body">
         <h5><a href="{{ '/projects/sudoaptos' | relative_url }}">sudoAPTos →</a></h5>
         <h6>12th Inter IIT Tech Meet · Eighth place · 2023</h6>
-        <p>Our Snap lets people use an Aptos account and review Move contract calls inside MetaMask.</p>
+        <p>our Snap lets people use an Aptos account and review Move contract calls inside MetaMask.</p>
       </div>
     </div>
   </div>
@@ -313,7 +289,7 @@ I’m always up for a game of chess, badminton or table tennis.
       <div class="card-body">
         <h5><a href="{{ '/projects/fox-tagger' | relative_url }}">FoxTagger →</a></h5>
         <h6>11th Inter IIT Tech Meet · Silver · 2023</h6>
-        <p>For the MetaMask Snaps challenge, we gave wallet users a way to set a single budget across several addresses.</p>
+        <p>for the MetaMask Snaps challenge, we gave wallet users a way to set a single budget across several addresses.</p>
       </div>
     </div>
   </div>

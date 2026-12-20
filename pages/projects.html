@@ -11,9 +11,12 @@ remote_projects:
 ---
 
 <h1>Project index</h1>
-{% for project in site.projects %}
+{% for entry in site.data.valley.first.entries %}
+  {% assign route = '/projects/' | append: entry.id %}
+  {% assign project = site.projects | where: 'url', route | first %}
+  {% ifchanged %}<h2>{{ entry.period }}</h2>{% endifchanged %}
   <article class="index-item">
-    <h2><a href="{{ project.url | relative_url }}">{{ project.name }} →</a></h2>
+    <h3><a href="{{ project.url | relative_url }}">{{ project.name }} →</a></h3>
     <p>{{ project.description }}</p>
     <p class="tools">{{ project.tools | join: ' · ' }}</p>
   </article>

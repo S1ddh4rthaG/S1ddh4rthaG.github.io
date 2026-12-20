@@ -14,7 +14,7 @@ function valleyLight(phase) {
 }
 
 // The same pixels define the terrain at all hours. Only its lighting changes.
-function landscape(canvas,photo,create){
+function landscape(canvas,photo,create,ledge){
   const c=canvas.getContext('2d',{alpha:false});
   const pet=create(220,164),brush=pet.getContext("2d",{willReadFrequently:true});
   const W=canvas.width,H=canvas.height,w=1672,h=941;
@@ -77,26 +77,87 @@ function landscape(canvas,photo,create){
   ink.fillStyle='#fff';
   for(let j=0;j<252;j+=7)for(let i=0;i<252;i+=6)ink.fillText(chars[Math.floor(rnd()*chars.length)],i+3,j+3.5);
   const grain=c.createPattern(tile,'repeat');
-  let lake;
+  let lake,shot=0,clock=0,meteor=-5;
   canvas.addEventListener('pointerdown', e=>{
-    if(!lake || document.body.hasAttribute('data-paused'))return;
+    if(document.body.hasAttribute('data-paused'))return;
+    if(shot<.5){meteor=clock;return}
+    if(!lake || shot<1.95)return;
     const rect=canvas.getBoundingClientRect();
     const scale=max(rect.width/w,rect.height/h);
     const x=w/2+(e.clientX-rect.left-rect.width/2)/scale;
     const y=h/2+(e.clientY-rect.top-rect.height/2)/scale;
     lake.ripple(x,y);
   });
-  return function frame(t,phase,ratio=1,light=valleyLight(phase),bank=0,depth=0){
-    const {sun,twilight,night}=light;
-    c.globalAlpha=1;
-    if(bank<1) ridgeView(t,phase,ratio,light);
-    if(bank>0){
-      lake ??= valleyLake(create,photo,dusk,moonlight);
-      c.globalAlpha=bank;
-      const aspect=canvas.clientWidth/canvas.clientHeight;
-      c.drawImage(lake(t,light,depth,aspect),0,0,W,H);
+  // One set of distant peaks stays behind the trees all the way to shore.
+  const bluff=new Path2D('M0 641 Q215 790 328 709 L429 740 592 753 610 716 605 711 616 684 Q621 620 638 615 L676 599 683 586 663 549 Q665 510 701 512 Q741 516 731 553 L716 586 726 600 762 614 Q777 629 782 680 L794 715 802 749 1140 742 1450 734 1672 686 V941 H0Z');
+  const shore=create(W,H), g=shore.getContext('2d');
+  g.scale(W/w,H/h);
+  const seam=g.createLinearGradient(0,282,0,422);
+  seam.addColorStop(0,'transparent');seam.addColorStop(1,'black');
+  const pool=create(W,H), p=pool.getContext('2d');
+  p.translate(W/2,H/2);p.scale(W/2,H/2);
+  const rim=p.createRadialGradient(0,0,.75,0,0,1);
+  rim.addColorStop(0,'black');rim.addColorStop(1,'transparent');
+  return function frame(t,phase,ratio,light,stage,walking,trail,paw){
+    shot=stage;clock=t;
+    const u=min(stage,1), v=max(0,stage-1);
+    const shift=min((1-ratio)*.5,max(0,.31-.31*ratio));
+    c.save();
+    c.scale(W/w,H/h);
+    // Follow the bend, then pitch down over the water near the left bank.
+    const zoom=5.6**v;
+    const cx=836+shift*w*u*(1-v)-110*v;
+    const cy=470.5+104*v;
+    c.translate(836,470.5);c.scale(zoom,zoom);c.translate(-cx,-cy);
+    if(v<1){
+      c.save();
+      c.translate(836-90*u,470.5-206*u);
+      c.scale(1+.32*u,1+.32*u);c.translate(-836,-470.5);
+      c.scale(w/W,h/H);
+      ridgeView(t,phase,ratio,light);
+      c.restore();
     }
-    c.globalAlpha=.145;
+    if(stage>0 && stage<2){
+      g.globalCompositeOperation='copy';
+      g.drawImage(trail(t,light,walking),0,0,w,h);
+      g.globalCompositeOperation='destination-in';
+      g.fillStyle=seam;g.fillRect(0,0,w,h);
+      c.globalAlpha=smooth(u/.12);
+      // Move the path and its occupants as one plane beneath the ridge.
+      c.drawImage(shore,0,(453-80*u)*(1-smooth((u-.36)/.64)),w,h);
+      c.globalAlpha=1;
+    }
+    if(u<.56){
+      c.save();
+      c.translate(836-300*u,480+892*u);
+      c.scale(1+1.08*u,1+1.08*u);c.translate(-836,-480);
+      c.save();c.clip(bluff);
+      c.drawImage(ledge,0,0,w,h);
+      c.globalAlpha=light.twilight*.31;
+      c.fillStyle='#992820';c.fillRect(0,0,w,h);
+      c.globalAlpha=light.night*.75;
+      c.fillStyle='#051732';c.fillRect(0,0,w,h);
+      c.restore();
+      foreground(t,light);
+      c.restore();
+    }
+    if(v===1){
+      lake ??= valleyLake(create);
+      c.drawImage(lake(t,light,canvas.clientWidth/canvas.clientHeight,paw,v),576.125,490.075,299.75,168.85);
+    } else if(v>0){
+      lake ??= valleyLake(create);
+      const water=lake(t,light,canvas.clientWidth/canvas.clientHeight,paw,v);
+      // At grazing angles the mountains reflect over the underwater detail.
+      const tilt=smooth(v), width=780-235*tilt, height=211+96*tilt;
+      p.globalCompositeOperation='copy';
+      p.drawImage(water,-1,-1,2,2);
+      p.globalCompositeOperation='destination-in';
+      p.fillStyle=rim;p.fillRect(-1,-1,2,2);
+      c.globalAlpha=smooth(v*1.65);
+      c.drawImage(pool,726-width/2,574.5-height/2,width,height);
+    }
+    c.restore();
+    c.globalAlpha=.108;
     c.globalCompositeOperation='overlay';
     c.fillStyle=grain;c.fillRect(0,0,W,H);
     c.globalCompositeOperation='source-over';c.globalAlpha=1;
@@ -116,18 +177,19 @@ function landscape(canvas,photo,create){
     const arc=smooth((span-.62)/.32);
     const sx=836+span*(443-139*sin(phase*PI*2)),sy=443-(86+128*arc)*sun;
     c.globalAlpha=smooth((sun+.11)/.33);
-    glow(sx,sy,245,'#ffd37291');glow(sx,sy,111,'#fff699bf');
+    glow(sx,sy,245,'#ffbc687e');glow(sx,sy,111,'#ffda8899');
     dot(sx,sy,23,'#fffbd4');
     const mx=836-span*(445-80*sin(phase*PI*2)),my=435+(98+182*arc)*sun;
     c.globalAlpha=night;
     glow(mx,my,124,'#badcff66');glow(mx,my,54,'#bbddff75');
     c.beginPath();c.arc(mx,my,21,-1.38,2.7);
     c.bezierCurveTo(mx+14,my+14,mx+18,my-11,mx+4,my-21);c.fillStyle='#fffbdc';c.fill();
-    const comet=(t%21)/1.32;
+    const wish=t-meteor<1.32;
+    const comet=(wish?t-meteor:t%21)/1.32;
     if(comet<1){
-      const x=1320-comet*320,y=50+comet*137;
+      const x=836+span*(440-comet*640),y=50+comet*137;
       for(let k=0;k<24;k++){
-        c.globalAlpha=night*sin(PI*comet)*(1-k/24);
+        c.globalAlpha=(wish?1:night)*sin(PI*comet)*(1-k/24);
         line(x+k*3,y-k*1.28,x+k*3+3,y-k*1.28-1.28,'#feffed',2);
       }
     }
@@ -142,6 +204,10 @@ function landscape(canvas,photo,create){
       glow(x,y,10,'#ffd6758f');dot(x,y,1.9,'#ffdc8b');
     }
     c.globalAlpha=1;
+    c.restore();
+  }
+  function foreground(t,{night,twilight}){
+    c.save();
     brush.clearRect(0,0,220,164);
     brush.save();brush.scale(.8,.8);brush.translate(-849,-630);
     tabby(brush,t,night);brush.restore();

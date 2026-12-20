@@ -2,14 +2,14 @@
 name: AreonMart
 tools: [React, Three.js, Solidity, Areon Chain, Web3.js]
 image: /assets/imgs/AreonMart.png
-description: A 3D shop builder that pairs a drag-and-drop storefront with a checkout contract on Areon.
+description: A 3D marketplace where sellers design their own shops and customers can browse and buy products.
 ---
 
 # AreonMart
 
 ## CodeAREA 2024 · Web3, NFT and Metaverse track winner
 
-With AreonMart, a shop owner can lay out a 3D store and start taking orders without writing a smart contract.
+We built a 3D marketplace on Areon. Sellers choose how to lay out their shops, and shoppers can browse the displays and buy products directly from the store.
 
 ## Arranging the shop
 

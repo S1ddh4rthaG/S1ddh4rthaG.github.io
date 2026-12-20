@@ -2,14 +2,14 @@
 name: BNBCraft
 tools: [React, BNB Greenfield, Solidity, opBNB]
 image: /assets/imgs/BNBCraft.png
-description: A game publishing tool that stores game files on BNB Greenfield and issues transferable licences on opBNB.
+description: Create and sell games on BNB Chain, with all game assets stored on BNB Greenfield.
 ---
 
 # BNBCraft
 
 ## BNB Chain Q1 Hackathon 2024 · Potential Award
 
-BNBCraft lets you pass a digital game on to a friend much like you’d hand over a cartridge. The part that changes hands is the licence.
+We brought the game editor and store from [BotanixCraft]({{ '/projects/botanixcraft' | relative_url }}) to BNB Chain. Creators can publish a game straight from the editor, and players can buy a copy and transfer it to another player.
 
 ## Where the game lives
 

@@ -41,8 +41,8 @@ a:hover, button:hover, .tabs [aria-current] { color: var(--gold) }
   image-rendering: pixelated;
 }
 .vista::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--veil) }
-.topline, .topline nav, .tabs, .bar, .control, .foot { display: flex; align-items: center }
-.topline, .bar, .foot { justify-content: space-between }
+.topline, .topline nav, .tabs, .foot { display: flex; align-items: center }
+.topline, .foot { justify-content: space-between }
 .topline {
   width: 90%;
   margin: auto;
@@ -73,44 +73,12 @@ a:hover, button:hover, .tabs [aria-current] { color: var(--gold) }
 /* The rail joins the illustration to the reading column. */
 .column { position: relative; width: min(calc(100% - 2 * var(--gutter)), var(--column)); margin: auto }
 .work { margin-top: var(--overlap); scroll-margin-top: 32px }
-.bar { padding: 0 0 var(--space-2); gap: 18px }
 .tabs { font-size: var(--tab); color: var(--nav) }
 .tabs a { padding: var(--space-2) 0; position: relative }
-.control { color: var(--ink) }
-.control button { width: 43px; height: 44px; display: grid; place-items: center }
-.control svg { width: 20px; stroke: currentColor; stroke-width: 1.5; fill: none }
-.control .play { margin-right: -10px }
-.control .play svg { stroke-width: 2 }
-.control input {
-  appearance: none;
-  margin: 0;
-  width: 112px;
-  height: 32px;
-  background: var(--light-track) center/100% 1px no-repeat;
-  cursor: ew-resize;
-}
-.control input::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink) }
-.control input::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: none }
-
-/* One landscape, with the reading column coming into view beside it. */
+/* Keep the landscape fixed behind the reading column. */
 body { --read: 0; overflow-x: clip }
 .vista::after { pointer-events: none }
-.vista canvas:not(.ready) { background: url(sky.webp) center / cover }
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  padding: 12px 0;
-}
-.bar::before {
-  content: "";
-  position: absolute;
-  inset: 0 -1px -26px;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(var(--base) 68%, transparent);
-  opacity: var(--read);
-}
+.vista canvas:not(.ready) { background: url(ridge.webp) center / cover }
 .stories { max-width: 690px; margin: 0 auto; padding-block: 18px 46px }
 .chapter, .entry { scroll-margin-top: 92px }
 .chapter + .chapter { margin-top: 74px }
@@ -163,22 +131,12 @@ body { --read: 0; overflow-x: clip }
 .story a, .paper a, .more { color: var(--gold); text-decoration: underline; text-underline-offset: .22em; text-decoration-color: #ffcd8566 }
 .story a:hover, .paper a:hover, .more:hover { color: var(--ink) }
 .paper { margin: 0 0 20px }
-.note {
-  display: flex;
-  gap: .6em;
-  margin-top: 14px;
-  color: var(--dim);
-  font-size: .89rem;
-  letter-spacing: .008em;
-  text-wrap: balance;
-}
-.note::before { content: '✧'; color: var(--gold) }
 .results {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 18px 10px;
-  max-width: 28rem;
+  max-width: none;
   border-top: var(--rule);
   margin: 26px 0 0;
   padding-top: 20px;
@@ -192,14 +150,19 @@ body { --read: 0; overflow-x: clip }
   white-space: nowrap;
 }
 .results small { font: 480 .76rem var(--sans); color: var(--copy) }
-#dhwani-sarathi .story p:first-child {
-  font: italic var(--lead)/1.27 var(--serif);
-  letter-spacing: -.012em;
-  max-width: 34ch;
-  color: var(--gold);
-  margin-block: 18px;
-  text-wrap: balance;
+.award {
+  flex-basis: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: .45em;
+  margin: 0;
+  color: var(--dim);
+  font: 470 clamp(.94rem, 1.3vw, 1.06rem)/1.4 var(--sans);
+  text-wrap: pretty;
 }
+.award svg { flex: none; width: 1.4em; color: var(--gold) }
+.award strong { font-weight: 600; color: var(--ink) }
+#bnbcraft .memory img { aspect-ratio: 4 / 3 }
 .memory { margin-top: 40px }
 .memory a { display: block; position: relative; background: #cfc7b8; isolation: isolate }
 .memory img { display: block; width: 100%; aspect-ratio: 1.96; object-fit: cover; object-position: 50% 32%; mix-blend-mode: luminosity }
@@ -221,15 +184,16 @@ body { --read: 0; overflow-x: clip }
   min-height: 0;
   background: var(--base);
 }
-.vista canvas { filter: saturate(1.27) brightness(1.08) contrast(1.025) }
+.vista canvas { filter: saturate(1.27) contrast(1.025) brightness(1.14) }
+[data-light="Moonlight"] .vista canvas { filter: saturate(1.23) brightness(1.41) }
+@media (prefers-reduced-motion: no-preference) {
+  .vista canvas { transition: filter 2.5s ease-in-out }
+}
 .continuous .vista::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, transparent, #02092192 max(6%, 50% - 355px),
-      #02092192 min(94%, 50% + 355px), transparent),
-    linear-gradient(#040d2659, #03122960 65%, #06132b42);
+  background: linear-gradient(#030d2299, #0210299c 55%, #06132b82);
   opacity: var(--read);
   pointer-events: none;
   z-index: -1;
@@ -240,37 +204,34 @@ body { --read: 0; overflow-x: clip }
   color: var(--ink);
   --dim: #dfe3ee;
   --nav: #faf8f2;
-  text-shadow: 0 1px 6px #020915ad;
 }
-.continuous .stories { padding-top: 48px }
+.continuous .work { margin-top: 0; --entry-gap: clamp(36px, 5svh, 52px) }
+.continuous .stories { padding-block: 24px var(--entry-gap) }
+.continuous .chapter + .chapter { margin-top: clamp(52px, 8svh, 80px) }
+.continuous .chapter h2 { margin-bottom: 18px }
+.continuous .entry { padding: 0 }
+.continuous .entry + .entry { margin-top: var(--entry-gap) }
+.continuous .memory { margin-top: 24px }
+.continuous .memory figcaption { margin-top: 10px }
+.continuous .paper { margin-block: 14px 18px }
+.continuous .career { margin-block: 18px }
+.continuous .story { margin-top: 12px }
+.continuous .chapter, .continuous .entry { scroll-margin-top: clamp(104px, 14svh, 128px) }
 .continuous .foot { border-color: #fff5dd4d }
 @media (min-width: 901px) {
   .tabs { font-size: clamp(15px,1.3vw,18px); gap: clamp(14px,1.7vw,28px) }
-  .control input { width: clamp(52px,7vw,112px) }
-  .control button { width: clamp(32px,3vw,44px) }
 }
 @media (min-width:901px) and (max-width:1070px) {
   .tabs { font-size: 14px; gap: 12px }
-  .control input { width: 48px }
-  .control button { width: 30px }
-  .bar { gap: 8px }
 }
 @media (max-width: 900px) {
-  .bar::before { inset-inline: -6vw }
   .topline nav { font-size: 14px }
-  .control button { width: 34px }
-  .control input { width: 74px }
   .tabs { gap: 20px }
 }
 @media (max-width: 600px) {
   .vista { min-height: 420px }
   .topline nav { gap: 14px; font-size: 13px }
   .identity .label { margin-top: .9em }
-  .bar { flex-wrap: wrap; justify-content: center; gap: 0; padding-block: 0 6px }
-  .control { order: -1; justify-content: center; width: 100% }
-  .control button { width: 40px }
-  .control .play { margin: 0 }
-  .control input { width: 94px }
   .tabs { justify-content: space-between; width: 100%; gap: 8px }
   .chapter, .entry { scroll-margin-top: 110px }
   .foot nav { gap: 16px }
@@ -303,8 +264,8 @@ body { --read: 0; overflow-x: clip }
 .home .topline::before {
   content: "";
   position: absolute;
-  inset: 0 0 -22px;
-  background: linear-gradient(#070e1b 72%, transparent);
+  inset: 0;
+  background: var(--base);
   opacity: var(--read);
   pointer-events: none;
   z-index: -1;
@@ -313,8 +274,6 @@ body { --read: 0; overflow-x: clip }
 .topline .socials { justify-self: end; gap: 6px }
 .socials a { display: grid; place-items: center; min-width: 38px; height: 40px }
 .socials svg { width: 21px; fill: currentColor; filter: drop-shadow(0 1px 4px #05091966) }
-.bar { justify-content: center }
-.bar[hidden] { display: none }
 @media (max-width: 720px) {
   .home .topline {
     grid-template-columns: 1fr auto;
@@ -322,15 +281,44 @@ body { --read: 0; overflow-x: clip }
     transform: translateY(calc(-46px * var(--read)));
   }
   .home .tabs { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; width: min(100%, 380px); justify-self: center }
-  .home .topline::before { background: linear-gradient(#070e1b 81%, transparent) }
   .home .identity { top: max(23%, 148px) }
   .topline .socials { gap: 2px }
   .socials svg { width: 19px }
 }
 @media (max-width: 900px) and (max-height: 559px) {
-  .continuous .bar { top: 50px }
   .continuous :is(.chapter,.entry) { scroll-margin-top: 88px }
 }
 @media (min-width: 901px) and (max-height: 630px) {
   .continuous .identity { top: max(125px, 23svh) }
+}
+
+.career { list-style: none; margin: 1.4rem 0; padding: 0 }
+.career li { position: relative; display: flex; flex-wrap: wrap; gap: .1em 1em; justify-content: space-between; padding-left: 1.4rem; line-height: 1.65 }
+.career li:first-child { padding-bottom: .8em; margin-bottom: 0 }
+.career li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--gold) }
+.career li:first-child::before { background: var(--gold); box-shadow: 0 0 10px #ffbe6866 }
+.career li:first-child::after { content: ""; position: absolute; top: calc(.62em + 8px); bottom: -.62em; left: 4.5px; width: 1px; background: #ffca6873 }
+.career strong { font-weight: 550; color: var(--ink) }
+.career span { font-size: .88rem; color: var(--dim); font-variant-numeric: tabular-nums; align-self: center }
+@media (max-width: 379px) {
+  .continuous .career li { flex-direction: column }
+  .continuous .career span { align-self: flex-start }
+  .continuous .memory figcaption { flex-direction: column }
+}
+
+.continuous .work { pointer-events: none; clip-path: inset(var(--covered, 0px) -12px 0) }
+.continuous .entry, .continuous .chapter h2, .continuous .paper, .continuous .more { pointer-events: auto }
+
+.motion-toggle { position: fixed; left: 1rem; top: 1rem; background: var(--base); color: var(--ink); padding: .75em; z-index: 10; transform: translateY(-180%) }
+.motion-toggle:focus-visible { transform: none }
+.continuous .vista::after { background: linear-gradient(#040b2633, transparent 28%, transparent 76%, #03091624 88%, #070e1b99) }
+
+
+/* The same margins frame every chapter and the footer. */
+.continuous .work, .continuous .foot { width: 90%; max-width: none }
+.continuous .stories { max-width: none }
+@media (min-width: 840px) {
+  .continuous .work { --entry-gap: clamp(44px, 6svh, 68px) }
+  .continuous .story, .continuous .paper { line-height: 1.6 }
+  .continuous .memory figcaption { font-size: 1.1rem }
 }

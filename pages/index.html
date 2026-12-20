@@ -5,17 +5,15 @@ permalink: /
 ---
 
 {% include valley/topline.html %}
+<button type="button" class="motion-toggle">pause motion</button>
 <header class="vista">
-  <canvas role="img" aria-label="A man and an orange tabby watch the mountain valley. Further down, the peaks reflect in a lake where koi swim beneath the lilies."></canvas>
+  <canvas role="img" aria-label="A man and his orange tabby look out over the valley, walk down to the lake and stop where the cat plays with koi."></canvas>
   <div class="identity">
     <h1 class="display">Siddhartha <em>G</em></h1>
     <p class="label">Software Engineer</p>
   </div>
 </header>
 <main class="column work" id="work">
-  <div class="bar" hidden>
-    <div class="control" role="group" aria-label="Landscape lighting"></div>
-  </div>
   <div class="stories">
     {% for chapter in site.data.valley %}
       <section class="chapter" id="{{ chapter.id }}" aria-labelledby="{{ chapter.id }}-title">
@@ -30,9 +28,20 @@ permalink: /
                   {{ entry.title }}
                 {% endif %}
               </h3>
-              <span class="period">{{ entry.period }}</span>
+              {% if entry.period %}{% ifchanged %}<span class="period">{{ entry.period }}</span>{% endifchanged %}{% endif %}
+              {% if entry.award %}
+                <p class="award">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 8h22c0 13-3 20-11 22-8-2-11-9-11-22Z" fill="currentColor" fill-opacity=".12"/>
+                    <path d="M13 12H6q0 11 11 12m18-12h7q0 11-11 12M24 30v5l-6 4h12l-6-4M15 42h18"/>
+                    <path fill="currentColor" stroke="none" d="m24 12 1.8 4.2 4.5.4-3.5 3 .9 4.4-3.7-2.3-3.7 2.3.9-4.4-3.5-3 4.5-.4Z"/>
+                  </svg>
+                  <span><strong>{{ entry.award.result }}</strong> · {{ entry.award.event }}</span>
+                </p>
+              {% endif %}
             </header>
             {% if entry.role %}<p class="role">{{ entry.role }}</p>{% endif %}
+            {% if entry.id == 'bny-mellon' %}{% include valley/career.html %}{% endif %}
             {% if entry.story %}<div class="story">{{ entry.story | markdownify }}</div>{% endif %}
             {% if entry.results %}
               <dl class="results">
@@ -44,7 +53,6 @@ permalink: /
                 {% endfor %}
               </dl>
             {% endif %}
-            {% if entry.note %}<p class="note">{{ entry.note }}</p>{% endif %}
             {% if entry.photo %}
               <figure class="memory">
                 <a href="{{ entry.photo.path | relative_url }}" aria-label="Open the full {{ entry.title | escape }} team photo">
@@ -56,8 +64,10 @@ permalink: /
           </article>
         {% endfor %}
         {% if chapter.id == 'experience' %}
-          <p class="paper">I co-authored <a href="https://doi.org/10.1109/ICPC66645.2025.00052">LLM2FedLLM ↗</a> (ICPC 2025), a paper on simulating federated learning for software engineering tasks.</p>
-          <a class="more" href="{{ '/about/' | relative_url }}#experience">More about my work →</a>
+          <p class="paper">i co-authored <a href="https://doi.org/10.1109/ICPC66645.2025.00052">LLM2FedLLM ↗</a> (ICPC 2025), a paper on simulating federated learning for software engineering tasks.</p>
+          <a class="more" href="{{ '/about/' | relative_url }}#experience">more about my work →</a>
+        {% elsif chapter.id == 'education' %}
+          <a class="more" href="{{ '/about/' | relative_url }}#references">certificates and references →</a>
         {% endif %}
       </section>
     {% endfor %}

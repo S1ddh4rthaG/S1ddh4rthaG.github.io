@@ -1,66 +1,70 @@
 - id: projects
   title: Projects
   entries:
+    - id: botanixcraft
+      title: BotanixCraft
+      period: "2024"
+      story: we built a 3D game editor and a game store on Botanix. you can build, playtest and sell a game in your browser, with all its assets stored onchain.
+      award: { result: "Third place · Most Creative Award", event: SpiderHack }
+
+    - id: areonmart
+      title: AreonMart
+      period: "2024"
+      story: we built a 3D marketplace where sellers can lay out their own shops and customers can browse and buy products right off the shelves.
+      award: { result: "Track winner", event: "CodeAREA · Web3, NFT and Metaverse" }
+
+    - id: bnbcraft
+      title: BNBCraft
+      period: "2024"
+      story: we brought the same editor and game store to BNB Chain. creators can publish a game with all its assets on Greenfield, and players can buy it directly from them.
+      award: { result: Potential Award, event: BNB Chain Q1 Hackathon }
+      photo:
+        path: /assets/valley/team-2024.png
+        alt: The four of us posing together with our thumbs up
+        caption: Our team for BotanixCraft, AreonMart and BNBCraft
+        date: "2024"
+
     - id: dhwani-sarathi
       title: Dhwani Sarathi
       period: "2023"
-      story: We built a hearing test for schools that children can take on a phone.
-      note: Winner · Smart India Hackathon
+      story: the brief was a hearing test on a phone. we added a classroom view so teachers could run screenings for a whole class, track who’d finished and review each child’s results.
+      award: { result: Winner, event: Smart India Hackathon }
       photo:
         path: /assets/valley/Hackathon.jpeg
         alt: Team GPS4 holding the Smart India Hackathon awards in Udaipur
         caption: The six of us in Udaipur
         date: December 2023
 
-    - id: botanixcraft
-      title: BotanixCraft
-      period: "2024"
-      story: I built a 3D game editor where you can arrange a scene, adjust the lighting and play it right in your browser.
-      note: Third place and Most Creative Award · SpiderHack
+    - id: sudoaptos
+      title: sudoAPTos
+      period: "2023"
+      story: we added Aptos wallet support to MetaMask.
+      award: { result: Eighth place, event: 12th Inter IIT Tech Meet }
 
     - id: fox-tagger
       title: FoxTagger
       period: "2023"
-      story: In MetaMask, you can tag several addresses as “Food” and set one spending limit for all of them.
-      note: Silver · 11th Inter IIT Tech Meet
+      story: we added spending limits to MetaMask. you can group wallet addresses by category, set a budget for each and get an alert when you reach it.
+      award: { result: Silver Medal, event: 11th Inter IIT Tech Meet }
       photo:
         path: /assets/valley/foxtagger-team.jpeg
         alt: The FoxTagger team gathered around a computer in the lab
         caption: Our FoxTagger team in the lab
         date: "2023"
 
-    - id: areonmart
-      title: AreonMart
-      period: "2024"
-      story: Shop owners can arrange products in a 3D storefront. Each shop gets its own smart contract to handle checkout.
-      note: Web3, NFT and Metaverse track winner · CodeAREA
-
-    - id: bnbcraft
-      title: BNBCraft
-      period: "2024"
-      story: Players can give a friend their copy of a game by transferring its licence. The game files stay put.
-      note: Potential Award · BNB Chain Q1 Hackathon
-
-    - id: sudoaptos
-      title: sudoAPTos
-      period: "2023"
-      story: We brought Aptos accounts into MetaMask so you can review and sign transactions without installing a second wallet.
-      note: Eighth place · 12th Inter IIT Tech Meet
-
 - id: experience
   title: Experience
   entries:
     - id: bny-mellon
       title: BNY
-      role: SDE II · Global Payments &amp; Trade · Chennai
-      period: July 2024 – present
-      story: Payment processing, client onboarding and ledger integration in Java and Spring Boot.
+      role: Global Payments &amp; Trade · Chennai
+      story: i started with payment processing, then worked on client onboarding and AI agents. i also helped connect a few business workflows to BNY’s global ledger.
 
     - id: swat-lab
       title: SWAT Lab
       role: Research Intern · Polytechnique Montréal · Remote
       period: June – July 2023
-      story: I trained CodeBERT to recognise different kinds of refactoring using over 100,000 examples I collected from open-source projects.
+      story: i collected over 100,000 refactorings from open-source projects and trained CodeBERT to tell them apart.
 
 - id: education
   title: Education
