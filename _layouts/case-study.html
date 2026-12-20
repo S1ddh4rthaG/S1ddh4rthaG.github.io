@@ -10,9 +10,10 @@ layout: valley
     {% endif %}
   {% endfor %}
   <a class="back" href="{{ '/' | relative_url }}#{{ anchor }}">← Back to portfolio</a>
-  <article>{{ content }}</article>
-  <h2 id="references">References</h2>
-  {% include valley/references.html project=anchor %}
+  <article>
+    {{ content }}
+    {% include valley/references.html project=anchor %}
+  </article>
   {% include valley/preview.html %}
   <a class="back" href="{{ '/' | relative_url }}#{{ anchor }}">← Back to projects</a>
 </main>

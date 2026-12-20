@@ -238,16 +238,12 @@ away from the keyboard, i’m usually up for chess, badminton or table tennis.
   </div>
 </div>
 
-### [References](#references)
-
 {% for project in site.data.valley.first.entries %}
-<section class="project-references" id="references-{{ project.id }}">
+<section class="project-references" id="{{ project.id }}">
   <h4><a href="{{ '/projects/' | append: project.id | relative_url }}">{{ project.title }} ↗</a></h4>
-  <p>{{ project.period }}<br>{{ project.award.result }}</p>
+  <p>{{ project.award.event }} · {{ project.period }}<br>{{ project.award.result }}</p>
   {% include valley/references.html project=project.id %}
 </section>
 {% endfor %}
-
-[SWAT Lab internship certificate ↑](#swat-lab)
 
 {% include valley/preview.html %}
