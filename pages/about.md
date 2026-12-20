@@ -120,7 +120,7 @@ away from the keyboard, i’m usually up for chess, badminton or table tennis.
     <div class="card mb-2">
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start mb-1">
-          <h5 class="card-title mb-0">
+          <h5 id="swat-lab" class="card-title mb-0">
             SWAT Lab · Polytechnique Montréal
           </h5>
         <span class="badge">June – July 2023</span>
@@ -129,6 +129,7 @@ away from the keyboard, i’m usually up for chess, badminton or table tennis.
         <ul class="card-text text-small mt-2">
           <li>i trained CodeBERT on 100,000+ examples from open-source projects to recognise changes like renaming a method or extracting one.</li>
         </ul>
+        {% include valley/references.html project="swat-lab" %}
       </div>
     </div>
   </div>
@@ -223,10 +224,6 @@ away from the keyboard, i’m usually up for chess, badminton or table tennis.
 
 <br />
 
-### [References](#references)
-
-{% include valley/references.html %}
-
 ### [Hackathons](#hackathons)
 
 <div class="row g-4">
@@ -239,58 +236,18 @@ away from the keyboard, i’m usually up for chess, badminton or table tennis.
       </div>
     </div>
   </div>
-  <div class="col-12">
-    <div class="card mb-2">
-      <div class="card-body">
-        <h5><a href="{{ '/projects/botanixcraft' | relative_url }}">BotanixCraft →</a></h5>
-        <h6>SpiderHack · Third place and Most Creative Award · 2024</h6>
-        <p>i built a 3D level editor and a game player that run in the same browser tab.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-12">
-    <div class="card mb-2">
-      <div class="card-body">
-        <h5><a href="{{ '/projects/bnbcraft' | relative_url }}">BNBCraft →</a></h5>
-        <h6>BNB Chain Q1 Hackathon · Potential Award · 2024</h6>
-        <p>we stored game files on BNB Greenfield so players could transfer a licence without copying the files.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-12">
-    <div class="card mb-2">
-      <div class="card-body">
-        <h5><a href="{{ '/projects/areonmart' | relative_url }}">AreonMart →</a></h5>
-        <h6>CodeAREA · Web3, NFT and Metaverse track winner · 2024</h6>
-        <p>publishing a 3D shop also sets up its checkout contract on Areon.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-12">
-    <div class="card mb-2">
-      <div class="card-body">
-        <h5><a href="{{ '/projects/dhwani-sarathi' | relative_url }}">Dhwani Sarathi →</a></h5>
-        <h6>Smart India Hackathon · Winner, SIH1403 · 2023</h6>
-        <p>our team built a mobile audiometer that gives teachers a class list and children a simple Yes or No test.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-12">
-    <div class="card mb-2">
-      <div class="card-body">
-        <h5><a href="{{ '/projects/sudoaptos' | relative_url }}">sudoAPTos →</a></h5>
-        <h6>12th Inter IIT Tech Meet · Eighth place · 2023</h6>
-        <p>our Snap lets people use an Aptos account and review Move contract calls inside MetaMask.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-12">
-    <div class="card mb-2">
-      <div class="card-body">
-        <h5><a href="{{ '/projects/fox-tagger' | relative_url }}">FoxTagger →</a></h5>
-        <h6>11th Inter IIT Tech Meet · Silver · 2023</h6>
-        <p>for the MetaMask Snaps challenge, we gave wallet users a way to set a single budget across several addresses.</p>
-      </div>
-    </div>
-  </div>
 </div>
+
+### [References](#references)
+
+{% for project in site.data.valley.first.entries %}
+<section class="project-references" id="references-{{ project.id }}">
+  <h4><a href="{{ '/projects/' | append: project.id | relative_url }}">{{ project.title }} ↗</a></h4>
+  <p>{{ project.period }}<br>{{ project.award.result }}</p>
+  {% include valley/references.html project=project.id %}
+</section>
+{% endfor %}
+
+[SWAT Lab internship certificate ↑](#swat-lab)
+
+{% include valley/preview.html %}

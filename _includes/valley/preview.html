@@ -1,0 +1,15 @@
+<dialog class="proof-view" aria-labelledby="proof-title">
+  <header>
+    <div aria-live="polite"><strong id="proof-title"></strong><span id="proof-detail"></span></div>
+    <button type="button" autofocus aria-label="Close preview">×</button>
+  </header>
+  <div class="proof-frame"><img alt=""></div>
+  <div class="proof-controls">
+    <button type="button" aria-label="Previous reference">←</button>
+    <span class="proof-count"></span>
+    <button type="button" aria-label="Next reference">→</button>
+    <a class="proof-source" target="_blank" rel="noopener noreferrer">Source ↗</a>
+    <a class="proof-full" target="_blank" rel="noopener noreferrer">Full size ↗</a>
+  </div>
+</dialog>
+<script defer src="{{ '/assets/valley/references.js' | relative_url }}"></script>

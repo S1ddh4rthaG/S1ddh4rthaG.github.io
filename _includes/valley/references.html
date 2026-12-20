@@ -1,5 +1,7 @@
-<div class="proofs">
-  {% for proof in site.data.references %}
+{% assign proofs = site.data.references | where: "project", include.project %}
+{% if proofs.size > 0 %}
+<div class="proofs" data-project="{{ include.project }}">
+  {% for proof in proofs %}
     <a href="{{ '/assets/valley/proofs/' | append: proof.file | relative_url }}"{% if proof.source %} data-source="{{ proof.source | escape }}"{% endif %}>
       <span class="proof-frame{% if proof.photo %} paper-photo{% endif %}">
         <img loading="lazy" decoding="async" src="{{ '/assets/valley/proofs/thumbs/' | append: proof.file | split: '.' | first | append: '.jpeg' | relative_url }}" alt="">
@@ -9,18 +11,4 @@
     </a>
   {% endfor %}
 </div>
-<dialog class="proof-view" aria-labelledby="proof-title">
-  <header>
-    <div aria-live="polite"><strong id="proof-title"></strong><span id="proof-detail"></span></div>
-    <button type="button" autofocus aria-label="Close preview">×</button>
-  </header>
-  <div class="proof-frame"><img alt=""></div>
-  <div class="proof-controls">
-    <button type="button" aria-label="Previous reference">←</button>
-    <span class="proof-count"></span>
-    <button type="button" aria-label="Next reference">→</button>
-    <a class="proof-source" target="_blank" rel="noopener noreferrer">Source ↗</a>
-    <a class="proof-full" target="_blank" rel="noopener noreferrer">Full size ↗</a>
-  </div>
-</dialog>
-<script defer src="{{ '/assets/valley/references.js' | relative_url }}"></script>
+{% endif %}
