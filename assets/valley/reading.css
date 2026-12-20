@@ -125,7 +125,7 @@
 .proofs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 30rem;
+  max-width: 26rem;
   gap: 22px 16px;
 }
 @media (max-width: 640px) {
@@ -151,13 +151,13 @@
 .proofs a:hover { text-decoration: none }
 .proofs a:hover strong { color: var(--gold) }
 .paper-photo img { filter: brightness(1.19) contrast(1.16) }
-.paper-photo img[src*="iit-"] { transform: scale(1.035) }
-.paper-photo img[src$="/fox.jpeg"] { transform: scale(1.045) }
+.paper-photo img[src*="iit-"] { clip-path: inset(1.2%) }
+.paper-photo img[src$="/fox.jpeg"] { clip-path: inset(1.6%) }
 html:has(.proof-view[open]) { overflow: hidden }
 .proof-view {
   padding: 0;
-  width: min(1040px, 95vw);
-  max-width: 95vw;
+  width: fit-content;
+  max-width: min(880px, 92vw);
   max-height: 96dvh;
   color: var(--ink);
   background: #101d31;
@@ -183,7 +183,7 @@ html:has(.proof-view[open]) { overflow: hidden }
 .proof-view .proof-frame { background: var(--base) }
 .proof-view .proof-frame img {
   width: auto;
-  max-width: 100%;
+  max-width: min(878px, 92vw - 2px);
   max-height: min(72vh, 96dvh - 160px);
   min-height: 0;
 }
