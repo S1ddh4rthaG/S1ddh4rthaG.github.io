@@ -8,7 +8,7 @@ weight: 3
 
 # about me
 
-i’m Siddhartha. i live in Chennai and work on BNY’s Global Payments &amp; Trade team.
+i’m Siddhartha, a software engineer II based in Chennai on BNY’s Global Payments &amp; Trade team.
 
 i studied computer science at IIT Tirupati. most of the [projects]({{ '/#projects' | relative_url }}) here are things my friends and i built together at hackathons.
 
@@ -110,10 +110,13 @@ away from the keyboard, i’m usually up for chess, badminton or table tennis.
         <h6 class="text-muted">Global Payments &amp; Trade · Chennai</h6>
         {% include valley/career.html %}
         <ul class="card-text text-small mt-2">
-          <li>i started in payments, automating file replays across five payment rails. incidents fell by 40% on a service that processes over 500 transactions a second.</li>
-          <li>i built a client onboarding service that records every step a file goes through. it handles 300+ requests a second and cut manual work by 40%.</li>
-          <li>i worked on AI agents. my prototype for turning customer enquiries into SQL queries went into use across the platform. average response time fell by 95%.</li>
-          <li>i also helped connect a few business workflows to BNY’s global ledger.</li>
+          <li>i built a secure agent that turns questions into SQL queries. it cut the average response time for customer enquiries by 95% and was adopted across the platform.</li>
+          <li>i built a multithreaded payment processor that handles over 500 transactions a second across five payment rails. automating file replays with Amazon S3 and message queues cut incidents by 40%.</li>
+          <li>i designed an event-driven service that processes onboarding files and handles over 300 requests a second. file replays and an audit trail cut manual work by 40%.</li>
+          <li>i designed a custom workflow for a swarm of AI agents to map and untangle dependencies across 800+ Java files. that helped me separate core business logic from controllers.</li>
+          <li>i integrated BNY’s global ledger into payment flows to record and validate account entries.</li>
+          <li>i triaged and fixed over 150 vulnerabilities, including issues found during AI-assisted penetration testing.</li>
+          <li>i mentored interns on file replay systems for payments and client onboarding.</li>
         </ul>
       </div>
     </div>

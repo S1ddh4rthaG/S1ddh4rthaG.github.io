@@ -58,7 +58,7 @@
     - id: bny-mellon
       title: BNY
       role: Global Payments &amp; Trade · Chennai
-      story: i started with payment processing, then worked on client onboarding and AI agents. i also helped connect a few business workflows to BNY’s global ledger.
+      story: i build Java and Spring Boot services that process payments across five rails. i also mentor interns on how to replay files when payments or client onboarding need a retry.
 
     - id: swat-lab
       title: SWAT Lab
